@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendation Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center mb-4">🎯 Recommendations for "{{ game_name }}"</h1>
+
+    <div class="mb-3">
+        <p><strong>SQL Username:</strong> {{ username }}</p>
+        <p><strong>SQL Password:</strong> {{ password }}</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover text-center">
+            <thead>
+                <tr>
+                    <th>Game Name</th>
+                    <th>Similarity Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in recommendations %}
+                <tr>
+                    <td>{{ row['Game Name'] }}</td>
+                    <td>{{ "%.6f"|format(row['Similarity Score']) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="/" class="btn btn-secondary">🔙 Go Back</a>
+    </div>
+</div>
+</body>
+</html>
